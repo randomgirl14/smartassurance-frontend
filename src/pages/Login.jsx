@@ -13,7 +13,8 @@ const Login = () => {
         setError('');
 
         try {
-            const response = await axios.post('http://localhost:8080/api/auth/login', {
+            // ⬇️ MODIFICATION ICI : Utilisation de la variable d'environnement Vercel
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
                 username,
                 password,
             });
