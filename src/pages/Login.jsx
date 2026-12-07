@@ -13,8 +13,8 @@ const Login = () => {
         setError('');
 
         try {
-            // ⬇️ MODIFICATION ICI : Utilisation de la variable d'environnement Vercel
-            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
+            // ⬇️ MODIFICATION ICI : URL en dur pour être sûr que ça marche
+            const response = await axios.post('https://smartassurance-backend-production.up.railway.app/api/auth/login', {
                 username,
                 password,
             });
