@@ -13,7 +13,7 @@ const Login = () => {
         setError('');
 
         try {
-            // ⬇️ MODIFICATION ICI : URL en dur pour être sûr que ça marche
+            // ⬇️ MODIFICATION ICI : URL de Railway pour le site en ligne
             const response = await axios.post('https://smartassurance-backend-production.up.railway.app/api/auth/login', {
                 username,
                 password,
