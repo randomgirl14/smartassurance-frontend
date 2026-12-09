@@ -13,8 +13,8 @@ const Login = () => {
         setError('');
 
         try {
-            // ⬇️ MODIFICATION ICI : URL de Railway pour le site en ligne
-            const response = await axios.post('https://smartassurance-backend-production.up.railway.app/api/auth/login', {
+            // ⬇️ URL locale pour tester avec IntelliJ
+            const response = await axios.post('http://localhost:8080/api/auth/login', {
                 username,
                 password,
             });
@@ -36,7 +36,7 @@ const Login = () => {
     return (
         <div style={{
             display: 'flex',
-            minHeight: 'calc(100vh - 80px)', // Ajusté pour la navbar
+            minHeight: 'calc(100vh - 80px)',
             background: 'linear-gradient(-45deg, #0f172a, #1e293b, #1e3a8a, #0f172a)',
             backgroundSize: '400% 400%',
             animation: 'gradientBG 15s ease infinite',
@@ -44,11 +44,9 @@ const Login = () => {
             overflow: 'hidden'
         }}>
 
-            {/* Éléments décoratifs de fond (Cercles flous) */}
             <div style={{ position: 'absolute', top: '10%', left: '10%', width: '300px', height: '300px', background: '#3b82f6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.5 }}></div>
             <div style={{ position: 'absolute', bottom: '10%', right: '10%', width: '400px', height: '400px', background: '#8b5cf6', borderRadius: '50%', filter: 'blur(120px)', opacity: 0.4 }}></div>
 
-            {/* Conteneur principal */}
             <div style={{
                 display: 'flex',
                 width: '100%',
@@ -60,7 +58,6 @@ const Login = () => {
                 gap: '4rem'
             }}>
 
-                {/* Côté gauche : Branding & Logo */}
                 <div style={{ flex: 1, display: 'none', flexDirection: 'column', color: 'white' }} className="desktop-branding">
                     <img src="/images/SmartAssurance Logo long.png" alt="Logo" style={{ width: '100%', maxWidth: '400px', marginBottom: '2rem', filter: 'brightness(0) invert(1)' }} />
                     <h1 style={{ fontSize: '3rem', lineHeight: 1.1, marginBottom: '1.5rem', color: 'white' }}>
@@ -72,11 +69,10 @@ const Login = () => {
                     </p>
                 </div>
 
-                {/* Côté droit : Formulaire Glassmorphism */}
                 <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
                     <div style={{
-                        background: 'rgba(255, 255, 255, 0.05)', // Verre translucide
-                        backdropFilter: 'blur(20px)',           // Effet de flou
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        backdropFilter: 'blur(20px)',
                         WebkitBackdropFilter: 'blur(20px)',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
                         padding: '3rem',
@@ -171,7 +167,6 @@ const Login = () => {
                 </div>
             </div>
 
-            {/* Ajout de l'animation CSS nécessaire dans le composant */}
             <style dangerouslySetInnerHTML={{__html: `
         @keyframes gradientBG {
           0% { background-position: 0% 50%; }
